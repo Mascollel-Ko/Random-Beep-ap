@@ -1,5 +1,6 @@
 package com.example.digitcalltrainer;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -120,7 +121,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
             if (countdownValue > 0) {
                 currentCallLabel.setText(String.valueOf(countdownValue));
-                statusLabel.setText(countdownValue + "초 후 시작");
+                statusLabel.setText(String.format(Locale.KOREA, "%d초 후 시작", countdownValue));
                 countdownValue--;
                 handler.postDelayed(this, 1000L);
             } else {
@@ -606,7 +607,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         setControlsEnabled(true);
 
         currentCallLabel.setText("완료");
-        timerLabel.setText("00:00");
+        timerLabel.setText(formatTime(0));
         statusLabel.setText("타이머가 끝났습니다.");
 
         playFinishTone();
@@ -720,6 +721,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     // Last-used setting persistence
     // -------------------------------------------------------------------------
 
+    @SuppressLint("ApplySharedPref")
     private void saveLastSettings(boolean synchronous) {
         if (prefs == null
                 || startPicker == null
